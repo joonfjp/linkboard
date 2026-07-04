@@ -1,0 +1,41 @@
+{
+  "name": "linkboard",
+  "version": "1.0.0",
+  "description": "A minimal, stylish app to save links as copyable, metadata-rich buttons.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joonfjp/linkboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/joonfjp/linkboard/issues"
+  },
+  "homepage": "https://github.com/joonfjp/linkboard#readme",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "npm run format:check && npm run lint && npm test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.22.1",
+    "htmlparser2": "^12.0.0",
+    "ipaddr.js": "^2.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "globals": "^16.5.0",
+    "prettier": "^3.8.1",
+    "supertest": "^7.2.2"
+  }
+}

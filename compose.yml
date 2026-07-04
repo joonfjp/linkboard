@@ -1,0 +1,32 @@
+services:
+  linkboard:
+    build:
+      context: .
+    image: linkboard:local
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${LINKBOARD_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATA_DIR: /data
+      SHOW_IMAGES: ${SHOW_IMAGES:-true}
+      METADATA_TIMEOUT_MS: ${METADATA_TIMEOUT_MS:-8000}
+      METADATA_MAX_BYTES: ${METADATA_MAX_BYTES:-2000000}
+      LINKBOARD_USERNAME: ${LINKBOARD_USERNAME:-}
+      LINKBOARD_PASSWORD: ${LINKBOARD_PASSWORD:-}
+    volumes:
+      - linkboard-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 100
+
+volumes:
+  linkboard-data:
