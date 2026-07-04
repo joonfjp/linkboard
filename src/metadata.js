@@ -91,7 +91,12 @@ export function parseMetadata(html, finalUrl, fallbackHostname) {
 
 export async function fetchMetadata(
   target,
-  { showImages = false, timeoutMs = 8_000, maxBytes = 2_000_000 } = {},
+  {
+    showImages = true,
+    timeoutMs = 8_000,
+    maxBytes = 2_000_000,
+    fetchText = safeFetchText,
+  } = {},
 ) {
   const parsed = new URL(target);
   if (
@@ -105,7 +110,7 @@ export async function fetchMetadata(
   let metadata;
   if (youtubeId(target)) {
     try {
-      const response = await safeFetchText(
+      const response = await fetchText(
         `https://www.youtube.com/oembed?url=${encodeURIComponent(target)}&format=json`,
         {
           timeoutMs,
@@ -129,7 +134,7 @@ export async function fetchMetadata(
   }
 
   if (!metadata) {
-    const response = await safeFetchText(target, {
+    const response = await fetchText(target, {
       timeoutMs,
       maxBytes,
       headers: { "User-Agent": USER_AGENT },

@@ -17,7 +17,7 @@ const search = document.getElementById("search");
 const searchToggle = document.getElementById("searchToggle");
 const searchInput = document.getElementById("searchInput");
 
-let config = { showImages: false };
+let config = { showImages: true };
 
 /** @type {{id:string,url:string,title:string,description?:string,image?:string,siteName?:string,favicon?:string,addedAt?:number}[]} */
 let items = [];

@@ -34,10 +34,10 @@ export function loadConfig({ rootDir, env = process.env } = {}) {
   }
 
   return {
-    host: stringValue(env.HOST, "127.0.0.1", "HOST"),
+    host: stringValue(env.HOST, "0.0.0.0", "HOST"),
     port: integerValue(env.PORT, 3000, "PORT", 0, 65_535),
     dataDir: stringValue(env.DATA_DIR, join(rootDir, "data"), "DATA_DIR"),
-    showImages: booleanValue(env.SHOW_IMAGES, false, "SHOW_IMAGES"),
+    showImages: booleanValue(env.SHOW_IMAGES, true, "SHOW_IMAGES"),
     metadataTimeoutMs: integerValue(
       env.METADATA_TIMEOUT_MS,
       8_000,

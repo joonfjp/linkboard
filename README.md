@@ -37,16 +37,16 @@ npm run dev
 
 ## Configuration
 
-| Variable              | Default     | Purpose                        |
-| --------------------- | ----------- | ------------------------------ |
-| `HOST`                | `127.0.0.1` | Listen address                 |
-| `PORT`                | `3000`      | Listen port                    |
-| `DATA_DIR`            | `./data`    | Persistent data directory      |
-| `SHOW_IMAGES`         | `true`      | Load preview images and icons  |
-| `METADATA_TIMEOUT_MS` | `8000`      | Metadata request timeout       |
-| `METADATA_MAX_BYTES`  | `2000000`   | Maximum metadata response size |
-| `LINKBOARD_USERNAME`  | unset       | Basic Auth username            |
-| `LINKBOARD_PASSWORD`  | unset       | Basic Auth password            |
+| Variable              | Default   | Purpose                        |
+| --------------------- | --------- | ------------------------------ |
+| `HOST`                | `0.0.0.0` | Listen address                 |
+| `PORT`                | `3000`    | Listen port                    |
+| `DATA_DIR`            | `./data`  | Persistent data directory      |
+| `SHOW_IMAGES`         | `true`    | Load preview images and icons  |
+| `METADATA_TIMEOUT_MS` | `8000`    | Metadata request timeout       |
+| `METADATA_MAX_BYTES`  | `2000000` | Maximum metadata response size |
+| `LINKBOARD_USERNAME`  | unset     | Basic Auth username            |
+| `LINKBOARD_PASSWORD`  | unset     | Basic Auth password            |
 
 Note: Enabling images causes browsers to request third-party thumbnails and favicons,
 which reveals the browser's IP address to those hosts.

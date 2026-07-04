@@ -9,13 +9,13 @@ async function temporaryRoot() {
   return mkdtemp(join(tmpdir(), "linkboard-config-"));
 }
 
-test("configuration defaults to localhost and accepts environment values", async () => {
+test("configuration defaults to all interfaces and accepts environment values", async () => {
   const rootDir = await temporaryRoot();
   const config = loadConfig({
     rootDir,
-    env: { PORT: "5000", SHOW_IMAGES: "true" },
+    env: { PORT: "5000" },
   });
-  assert.equal(config.host, "127.0.0.1");
+  assert.equal(config.host, "0.0.0.0");
   assert.equal(config.port, 5000);
   assert.equal(config.showImages, true);
 });
