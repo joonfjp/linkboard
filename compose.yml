@@ -6,11 +6,11 @@ services:
     init: true
     restart: unless-stopped
     ports:
-      - "0.0.0.0:${LINKBOARD_PORT:-3000}:3000"
+      - "0.0.0.0:${LINKBOARD_PORT:-8084}:8084"
     environment:
       NODE_ENV: production
       HOST: 0.0.0.0
-      PORT: 3000
+      PORT: 8084
       DATA_DIR: /data
       SHOW_IMAGES: ${SHOW_IMAGES:-false}
       METADATA_TIMEOUT_MS: ${METADATA_TIMEOUT_MS:-8000}

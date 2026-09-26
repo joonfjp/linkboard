@@ -14,7 +14,7 @@ With Docker and Docker Compose installed:
 docker compose up --build -d
 ```
 
-Open <http://127.0.0.1:3000>. Links are stored in the persistent
+Open <http://127.0.0.1:8084>. Links are stored in the persistent
 `linkboard-data` Docker volume.
 
 ## Run from source
@@ -26,7 +26,7 @@ npm ci
 npm start
 ```
 
-Open <http://127.0.0.1:3000>. Saved links are written to `data/links.json`.
+Open <http://127.0.0.1:8084>. Saved links are written to `data/links.json`.
 Back up that file if the collection matters to you.
 
 For development with automatic server restarts:
@@ -40,7 +40,7 @@ npm run dev
 | Variable              | Default   | Purpose                        |
 | --------------------- | --------- | ------------------------------ |
 | `HOST`                | `0.0.0.0` | Listen address                 |
-| `PORT`                | `3000`    | Listen port                    |
+| `PORT`                | `8084`    | Listen port                    |
 | `DATA_DIR`            | `./data`  | Persistent data directory      |
 | `SHOW_IMAGES`         | `true`    | Load preview images and icons  |
 | `METADATA_TIMEOUT_MS` | `8000`    | Metadata request timeout       |
